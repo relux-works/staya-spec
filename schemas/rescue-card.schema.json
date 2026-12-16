@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:staya:rescue-card:1",
+  "title": "Staya rescue card",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pet_actor",
+    "epoch",
+    "sequence",
+    "display",
+    "species",
+    "state",
+    "manager_refs",
+    "contact_ref"
+  ],
+  "properties": {
+    "pet_actor": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "display": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "species": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "lost",
+        "returned"
+      ]
+    },
+    "manager_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "minLength": 64,
+        "maxLength": 64
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 32
+    },
+    "contact_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "photo_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    }
+  }
+}

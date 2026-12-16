@@ -1,0 +1,22 @@
+{
+  "parents":{"GE":null,"Tbilisi":"GE","Vake":"Tbilisi","Batumi":"GE","AM":null,"Yerevan":"AM","Arabkir":"Yerevan","Gyumri":"AM"},
+  "paths":[
+    {"id":"district","start":"Vake","expected":["Vake","Tbilisi","GE"]},
+    {"id":"second-country","start":"Arabkir","expected":["Arabkir","Yerevan","AM"]},
+    {"id":"independent","start":"Vake","change":{"Vake":null},"expected":["Vake"]},
+    {"id":"cycle","start":"Vake","change":{"GE":"Vake"},"expected":"INVALID"},
+    {"id":"self","start":"Vake","change":{"Vake":"Vake"},"expected":"INVALID"},
+    {"id":"missing","start":"Vake","change":{"Vake":"unknown"},"expected":"INCOMPLETE"}
+  ],
+  "partnerships":[
+    {"id":"mirror-only","allowed":["mirror"],"asked":"publish","expected":false},
+    {"id":"mirror-works","allowed":["mirror"],"asked":"mirror","expected":true},
+    {"id":"no-inherited-room","allowed":["publish","mirror"],"asked":"room","expected":false},
+    {"id":"invited-room","allowed":["room"],"asked":"room","expected":true}
+  ],
+  "membership":[
+    {"id":"declared","accepted":["member"],"issued":[],"expected":[]},
+    {"id":"unconfirmed-role","accepted":["member","moderator"],"issued":["member"],"expected":["member"]},
+    {"id":"ended","accepted":["member"],"issued":["member"],"ended":true,"expected":[]}
+  ]
+}

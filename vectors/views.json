@@ -1,0 +1,18 @@
+{
+  "subscriptions": ["vake", "arabkir"],
+  "sources": {
+    "vake": {"cursor":"ge-42","events":["a","b","shared","blocked"],"hidden":["shared"],"writable":true},
+    "arabkir": {"cursor":"am-7","events":["b","shared","c","blocked"],"hidden":[],"writable":false}
+  },
+  "blocked": ["blocked"],
+  "cases": [
+    {"id":"combined", "view":"combined","expected":{"a":["vake"],"b":["vake","arabkir"],"c":["arabkir"],"shared":["arabkir"]}},
+    {"id":"one", "view":"vake","expected":{"a":["vake"],"b":["vake"]}},
+    {"id":"other", "view":"arabkir","expected":{"b":["arabkir"],"c":["arabkir"],"shared":["arabkir"]}},
+    {"id":"restore", "view":"combined","expected":{"a":["vake"],"b":["vake","arabkir"],"c":["arabkir"],"shared":["arabkir"]}},
+    {"id":"partial", "view":"combined","offline":["arabkir"],"expected":{"a":["vake"],"b":["vake"]},"missing":["arabkir"]},
+    {"id":"send-without-target", "destinations":[],"expected":"CHOOSE_DESTINATION"},
+    {"id":"send-one","destinations":["vake"],"expected":{"vake":"ACCEPT"}},
+    {"id":"send-two","destinations":["vake","arabkir"],"expected":{"vake":"ACCEPT","arabkir":"REFUSE"}}
+  ]
+}

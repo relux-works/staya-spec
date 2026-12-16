@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:staya:practitioner-claim:1",
+  "title": "Staya practitioner claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "issuer",
+    "subject",
+    "subject_epoch",
+    "profession",
+    "level",
+    "evidence_class",
+    "region",
+    "checked_at",
+    "expires_at",
+    "status_ref"
+  ],
+  "properties": {
+    "issuer": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "subject": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "subject_epoch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "profession": {
+      "type": "string",
+      "enum": [
+        "trainer",
+        "veterinarian",
+        "walker"
+      ]
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "trainee",
+        "practitioner"
+      ]
+    },
+    "evidence_class": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "checked_at": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "expires_at": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "status_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    }
+  }
+}

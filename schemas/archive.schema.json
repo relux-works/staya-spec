@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:staya:archive:1",
+  "title": "Staya archive",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "network",
+    "genesis",
+    "scope",
+    "seq",
+    "event_count",
+    "archive_bytes",
+    "data_root",
+    "archive_sha256"
+  ],
+  "properties": {
+    "type": {
+      "const": "staya-public-archive/1"
+    },
+    "network": {
+      "type": "string",
+      "enum": [
+        "namecoin:regtest",
+        "namecoin:main"
+      ]
+    },
+    "genesis": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "event_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096
+    },
+    "archive_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8388608
+    },
+    "data_root": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "archive_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "previous_announcement_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "seq": {
+          "const": 1
+        }
+      },
+      "not": {
+        "required": [
+          "previous_announcement_id"
+        ]
+      }
+    },
+    {
+      "properties": {
+        "seq": {
+          "minimum": 2
+        }
+      },
+      "required": [
+        "previous_announcement_id"
+      ]
+    }
+  ]
+}

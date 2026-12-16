@@ -1,0 +1,130 @@
+[
+  {
+    "events": [
+      {
+        "id": "2e930fe4efe254388647b3fda0459339334e82bc7af83055e7a5df4f18277cb7",
+        "pubkey": "241965ae5dfa252161d41d418832db8445bf88662432d65004a833e82a364ae0",
+        "sig": "66328b4359d8e121874928d7b3c75035e3dfffbccff5c42114cb09691444e72ea3439c21109b94d18d3603ab68ad5dd2f1283748f59a64f18cd9450f509a4078",
+        "created_at": 1700000101,
+        "kind": 1,
+        "tags": [
+          [
+            "t",
+            "staya-example"
+          ],
+          [
+            "staya-scope",
+            "1",
+            "ge-vake"
+          ]
+        ],
+        "content": "We will join."
+      },
+      {
+        "id": "6df58e95bf9fe94ba572b36799722ebb40a9dc74a3b61910b2ce287028101de1",
+        "pubkey": "9d03e016a5e4f7c0207f13aad1a915e2e3e5c5ee58a853e53bb139b055bd7d63",
+        "sig": "fde93eef8f533c569a48051dad47739fb8ab4b28a8f966539c48ba952683d060b14d487625f1059774645d6a37eff1ff7d9f2f30017ce57dd9cc5cb0d669550a",
+        "created_at": 1700000100,
+        "kind": 1,
+        "tags": [
+          [
+            "t",
+            "staya-example"
+          ],
+          [
+            "staya-scope",
+            "1",
+            "ge-vake"
+          ]
+        ],
+        "content": "Meet by the park at noon."
+      }
+    ],
+    "descriptor": {
+      "type": "staya-public-archive/1",
+      "network": "namecoin:regtest",
+      "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "scope": "ge-vake",
+      "seq": 1,
+      "event_count": 2,
+      "data_root": "f94f75a4ad0db93a27409516ef984113f56218197b5272a43693faaed6576c74",
+      "archive_bytes": 826,
+      "archive_sha256": "cc56202bc2ce5b77d09067c333c0eabe2d16cd6e08c932b3fc2d265bd9a52521"
+    },
+    "announcement": {
+      "id": "3c3af677b9da8fa8546b9408b719186ce8ccd5a0343fd2d1fa6ea7dea2852248",
+      "pubkey": "f741aae5274366cf9c99a7fe1f70f473c590c8c0e3b3fcfc3d0adca12b1d192b",
+      "sig": "50515eaa2ba3ac0935037f7165c28bfa31143b2228f7d704c2ba432ef77ba93f3deb8568902a16c25075c4c4c6ed31d5d0f8ff57a0482c88a65db25c66675cb5",
+      "created_at": 1700000150,
+      "kind": 1,
+      "tags": [
+        [
+          "t",
+          "staya-archive"
+        ],
+        [
+          "staya-archive",
+          "1",
+          "31b55cf1786891ecc2709a310bfb1fbd7023535ef4ab963d620c91839ea8f8ab"
+        ]
+      ],
+      "content": "Public walk archive 1"
+    },
+    "slsc_payload_hex": "534c534301015fb4b2d649933a491f1047562d16aca7f30f5a4ea74063c331c35a208e0399f4"
+  },
+  {
+    "events": [
+      {
+        "id": "8fe937be7baaae56b82e425874b191c8666d280e47a733451ea0efd8e0d67e04",
+        "pubkey": "9d03e016a5e4f7c0207f13aad1a915e2e3e5c5ee58a853e53bb139b055bd7d63",
+        "sig": "ef0172f175e42ebe2ecdb51604abdfc246a9e3c4d2cf1015b9dee37dec4b4ef0346e1f392747ecc363daa897323783b519d31f1a84884728ccab1965f5efa572",
+        "created_at": 1700000200,
+        "kind": 1,
+        "tags": [
+          [
+            "t",
+            "staya-example"
+          ],
+          [
+            "staya-scope",
+            "1",
+            "ge-vake"
+          ]
+        ],
+        "content": "The walk is complete."
+      }
+    ],
+    "descriptor": {
+      "type": "staya-public-archive/1",
+      "network": "namecoin:regtest",
+      "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "scope": "ge-vake",
+      "seq": 2,
+      "event_count": 1,
+      "data_root": "34ba30560ac422690e31479052ea0552b95da25971d9ede8c10d37894b0f8f06",
+      "archive_bytes": 415,
+      "archive_sha256": "c330fc6d4b96b844ba156b73fb74063b4c6d857db410de380c904be22fea0fa5",
+      "previous_announcement_id": "3c3af677b9da8fa8546b9408b719186ce8ccd5a0343fd2d1fa6ea7dea2852248"
+    },
+    "announcement": {
+      "id": "80504846fab46b882d6e5e98c599dc87db53614784c6cb13be126b3d7c6bdefd",
+      "pubkey": "f741aae5274366cf9c99a7fe1f70f473c590c8c0e3b3fcfc3d0adca12b1d192b",
+      "sig": "ff85651e5fdf13aa114df3be18e77094cde55d90cab38b48ce4e621c937a6ab00368672f7749840063211750cd6637426a7eb292d1b37c343e38c879a91f6d0c",
+      "created_at": 1700000250,
+      "kind": 1,
+      "tags": [
+        [
+          "t",
+          "staya-archive"
+        ],
+        [
+          "staya-archive",
+          "1",
+          "7e19620dbc1c788b1aed379e575d13f28c5dff289a8c9f6f3b1506171a86c488"
+        ]
+      ],
+      "content": "Public walk archive 2"
+    },
+    "slsc_payload_hex": "534c534301017e5f217b7969bfb2322190b50339aeceb2781d6f1950789255aedb425de9f43b"
+  }
+]

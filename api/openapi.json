@@ -1,0 +1,967 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Staya operator API",
+    "version": "0.1.0-draft.1",
+    "description": "Initial routing and request envelope profile. Signed object fields use canonical unpadded base64url. Response profiles are specified per capability."
+  },
+  "servers": [
+    {
+      "url": "/staya/v1"
+    }
+  ],
+  "paths": {
+    "/capabilities": {
+      "get": {
+        "operationId": "capabilities",
+        "summary": "List network, classes and versions",
+        "responses": {
+          "200": {
+            "description": "List network, classes and versions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "network",
+                    "genesis",
+                    "version",
+                    "classes",
+                    "operations",
+                    "proof_source"
+                  ],
+                  "properties": {
+                    "network": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "genesis": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$",
+                      "minLength": 64,
+                      "maxLength": 64
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "classes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "uniqueItems": true,
+                      "minItems": 1,
+                      "maxItems": 128
+                    },
+                    "operations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "uniqueItems": true,
+                      "minItems": 1,
+                      "maxItems": 128
+                    },
+                    "proof_source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          }
+        }
+      }
+    },
+    "/bootstrap": {
+      "get": {
+        "operationId": "bootstrap",
+        "summary": "Return current directories and discovery hints",
+        "responses": {
+          "200": {
+            "description": "Return current directories and discovery hints"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          }
+        }
+      }
+    },
+    "/resolve": {
+      "post": {
+        "operationId": "resolve",
+        "summary": "Resolve an actor at a requested horizon",
+        "responses": {
+          "200": {
+            "description": "Resolve an actor at a requested horizon"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          },
+          "202": {
+            "description": "Pending"
+          },
+          "409": {
+            "description": "Revision or retry conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "actor_id",
+                  "network",
+                  "genesis"
+                ],
+                "properties": {
+                  "actor_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "network": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "genesis": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "at_height": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "eval_height": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/objects/{digest}": {
+      "get": {
+        "operationId": "objects_digest",
+        "summary": "Read immutable bytes by content address",
+        "responses": {
+          "200": {
+            "description": "Read immutable bytes by content address",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "digest",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        ]
+      }
+    },
+    "/envelopes/{type}/{id}": {
+      "get": {
+        "operationId": "envelopes_type_id",
+        "summary": "Find signed candidates for a typed payload ID",
+        "responses": {
+          "200": {
+            "description": "Find signed candidates for a typed payload ID"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        ]
+      }
+    },
+    "/sponsorships": {
+      "post": {
+        "operationId": "sponsorships",
+        "summary": "Reserve a registration offer",
+        "responses": {
+          "200": {
+            "description": "Reserve a registration offer"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          },
+          "202": {
+            "description": "Pending"
+          },
+          "409": {
+            "description": "Revision or retry conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "request_id",
+                  "network",
+                  "actor_id",
+                  "intent"
+                ],
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "network": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "actor_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "intent": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/registrations": {
+      "post": {
+        "operationId": "registrations",
+        "summary": "Submit an accepted registration intent",
+        "responses": {
+          "200": {
+            "description": "Submit an accepted registration intent"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          },
+          "202": {
+            "description": "Pending"
+          },
+          "409": {
+            "description": "Revision or retry conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "request_id",
+                  "offer_id",
+                  "signed_intent"
+                ],
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "offer_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "signed_intent": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1048576
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/challenges": {
+      "post": {
+        "operationId": "auth_challenges",
+        "summary": "Request a service challenge",
+        "responses": {
+          "200": {
+            "description": "Request a service challenge"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          },
+          "202": {
+            "description": "Pending"
+          },
+          "409": {
+            "description": "Revision or retry conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "request_id",
+                  "audience",
+                  "purpose",
+                  "device_key"
+                ],
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "audience": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "device_key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/presentations": {
+      "post": {
+        "operationId": "presentations",
+        "summary": "Present selected proof to a verifier",
+        "responses": {
+          "200": {
+            "description": "Present selected proof to a verifier"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          },
+          "202": {
+            "description": "Pending"
+          },
+          "409": {
+            "description": "Revision or retry conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "request_id",
+                  "audience",
+                  "presentation"
+                ],
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "audience": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "presentation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1048576
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/joins": {
+      "post": {
+        "operationId": "joins",
+        "summary": "Apply for community membership",
+        "responses": {
+          "200": {
+            "description": "Apply for community membership"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          },
+          "202": {
+            "description": "Pending"
+          },
+          "409": {
+            "description": "Revision or retry conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "request_id",
+                  "issuer",
+                  "acceptance"
+                ],
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "issuer": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "acceptance": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1048576
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actions": {
+      "post": {
+        "operationId": "actions",
+        "summary": "Invoke an authorized service action",
+        "responses": {
+          "200": {
+            "description": "Invoke an authorized service action"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          },
+          "202": {
+            "description": "Pending"
+          },
+          "409": {
+            "description": "Revision or retry conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "request_id",
+                  "invocation",
+                  "arguments"
+                ],
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "invocation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1048576
+                  },
+                  "arguments": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1048576
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/operations/{id}": {
+      "get": {
+        "operationId": "operations_id",
+        "summary": "Reconcile a previous operation",
+        "responses": {
+          "200": {
+            "description": "Reconcile a previous operation"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        ]
+      }
+    },
+    "/cases": {
+      "post": {
+        "operationId": "cases",
+        "summary": "File a complaint or appeal",
+        "responses": {
+          "200": {
+            "description": "File a complaint or appeal"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          },
+          "202": {
+            "description": "Pending"
+          },
+          "409": {
+            "description": "Revision or retry conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "request_id",
+                  "scope",
+                  "evidence_ref"
+                ],
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "scope": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "evidence_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/decisions/{id}": {
+      "get": {
+        "operationId": "decisions_id",
+        "summary": "Read a public moderation decision",
+        "responses": {
+          "200": {
+            "description": "Read a public moderation decision",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "scope",
+                    "subject_event",
+                    "action",
+                    "reason_code",
+                    "policy_digest",
+                    "case_id",
+                    "label_id",
+                    "effective_from"
+                  ],
+                  "properties": {
+                    "scope": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "subject_event": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$",
+                      "minLength": 64,
+                      "maxLength": 64
+                    },
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "hide",
+                        "warn",
+                        "restore",
+                        "uphold"
+                      ]
+                    },
+                    "reason_code": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "policy_digest": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$",
+                      "minLength": 64,
+                      "maxLength": 64
+                    },
+                    "case_id": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$",
+                      "minLength": 64,
+                      "maxLength": 64
+                    },
+                    "label_id": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$",
+                      "minLength": 64,
+                      "maxLength": 64
+                    },
+                    "effective_from": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "until": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "previous_decision": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$",
+                      "minLength": 64,
+                      "maxLength": 64
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "enum": [
+                              "restore",
+                              "uphold"
+                            ]
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "previous_decision"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        ]
+      }
+    },
+    "/archives/{root}": {
+      "get": {
+        "operationId": "archives_root",
+        "summary": "Find a public archive by its final root",
+        "responses": {
+          "200": {
+            "description": "Find a public archive by its final root"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        ]
+      }
+    },
+    "/streams/{scope}": {
+      "get": {
+        "operationId": "streams_scope",
+        "summary": "Read one snapshot of a named stream",
+        "responses": {
+          "200": {
+            "description": "Read one snapshot of a named stream"
+          },
+          "400": {
+            "description": "Invalid request or unsupported format"
+          },
+          "403": {
+            "description": "Refused"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "503": {
+            "description": "Required evidence unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+.temp/
+.venv/
+__pycache__/
+*.py[cod]
+*.pdf
+*.zip
+.DS_Store
+build/
+dist/
+site/

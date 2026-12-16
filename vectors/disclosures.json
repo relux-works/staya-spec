@@ -1,0 +1,12 @@
+[
+  {"id":"owner-sends-notes","section":"care-sheet","mode":"direct","consent":true,"matches":true,"expected":"PRESENT"},
+  {"id":"payee-sends-details","section":"payee","mode":"direct","consent":true,"matches":true,"expected":"PRESENT"},
+  {"id":"excerpt-from-wrong-commitment","section":"medical-extract","mode":"direct","consent":true,"matches":false,"expected":"PROOF_MISMATCH"},
+  {"id":"consent-missing","section":"payee","mode":"direct","consent":false,"matches":true,"expected":"CONSENT_REQUIRED"},
+  {"id":"stale-details","section":"payee","mode":"direct","consent":true,"matches":true,"current":false,"expected":"RECONFIRM"},
+  {"id":"read-with-only-a-proof","section":"care-sheet","mode":"delegated","matches":true,"expected":"AUTHORITY_REQUIRED"},
+  {"id":"slot-open","section":"care-sheet","mode":"delegated","grant":"active","scope":"care-sheet","from":20,"until":30,"now":20,"expected":"READ"},
+  {"id":"slot-ended","section":"care-sheet","mode":"delegated","grant":"active","scope":"care-sheet","from":20,"until":30,"now":30,"expected":"OUTSIDE_INTERVAL"},
+  {"id":"wrong-fields","section":"medical-extract","mode":"delegated","grant":"active","scope":"care-sheet","from":20,"until":30,"now":21,"expected":"SCOPE_MISMATCH"},
+  {"id":"cancelled","section":"care-sheet","mode":"delegated","grant":"revoked","scope":"care-sheet","from":20,"until":30,"now":21,"expected":"AUTHORITY_REQUIRED"}
+]

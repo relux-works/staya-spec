@@ -1,0 +1,133 @@
+{
+  "name": "Staya Protocol",
+  "version": "0.1.0-draft.1",
+  "language": "en",
+  "status": "draft",
+  "dependencies": {
+    "seallink": {
+      "repository": "relux-works/seallink-spec",
+      "revision": "9abfe735c417efbc908a0e4c7a40f26bf2eabf57",
+      "profile": "seallink_v2"
+    },
+    "nostr": {
+      "repository": "nostr-protocol/nips",
+      "revision": "adf7c72659a9b4e61231bbf042b9af31e66bd082"
+    }
+  },
+  "chapters": [
+    {
+      "id": "model",
+      "file": "spec/00-model.md",
+      "requires": []
+    },
+    {
+      "id": "identity",
+      "file": "spec/01-identity.md",
+      "requires": [
+        "model"
+      ]
+    },
+    {
+      "id": "communities",
+      "file": "spec/02-communities.md",
+      "requires": [
+        "identity"
+      ]
+    },
+    {
+      "id": "clients",
+      "file": "spec/03-clients.md",
+      "requires": [
+        "communities"
+      ]
+    },
+    {
+      "id": "pets",
+      "file": "spec/04-pets.md",
+      "requires": [
+        "identity",
+        "communities"
+      ]
+    },
+    {
+      "id": "disclosure",
+      "file": "spec/05-disclosure.md",
+      "requires": [
+        "identity",
+        "pets"
+      ]
+    },
+    {
+      "id": "network",
+      "file": "spec/06-network.md",
+      "requires": [
+        "identity",
+        "communities"
+      ]
+    },
+    {
+      "id": "moderation",
+      "file": "spec/07-moderation.md",
+      "requires": [
+        "communities",
+        "network"
+      ]
+    },
+    {
+      "id": "credentials",
+      "file": "spec/08-credentials.md",
+      "requires": [
+        "identity"
+      ]
+    },
+    {
+      "id": "messaging",
+      "file": "spec/09-messaging.md",
+      "requires": [
+        "identity"
+      ]
+    },
+    {
+      "id": "api",
+      "file": "spec/10-api.md",
+      "requires": [
+        "model"
+      ]
+    }
+  ],
+  "classes": {
+    "viewer": [
+      "pets",
+      "api"
+    ],
+    "client": [
+      "clients",
+      "pets",
+      "disclosure",
+      "network",
+      "moderation",
+      "credentials",
+      "messaging",
+      "api"
+    ],
+    "operator": [
+      "communities",
+      "disclosure",
+      "moderation",
+      "api"
+    ],
+    "relay": [
+      "network",
+      "moderation",
+      "api"
+    ],
+    "archive": [
+      "network",
+      "api"
+    ],
+    "issuer": [
+      "credentials",
+      "api"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "path": "/capabilities",
+    "method": "GET"
+  },
+  {
+    "path": "/bootstrap",
+    "method": "GET"
+  },
+  {
+    "path": "/resolve",
+    "method": "POST"
+  },
+  {
+    "path": "/objects/{digest}",
+    "method": "GET"
+  },
+  {
+    "path": "/envelopes/{type}/{id}",
+    "method": "GET"
+  },
+  {
+    "path": "/sponsorships",
+    "method": "POST"
+  },
+  {
+    "path": "/registrations",
+    "method": "POST"
+  },
+  {
+    "path": "/auth/challenges",
+    "method": "POST"
+  },
+  {
+    "path": "/presentations",
+    "method": "POST"
+  },
+  {
+    "path": "/joins",
+    "method": "POST"
+  },
+  {
+    "path": "/actions",
+    "method": "POST"
+  },
+  {
+    "path": "/operations/{id}",
+    "method": "GET"
+  },
+  {
+    "path": "/cases",
+    "method": "POST"
+  },
+  {
+    "path": "/decisions/{id}",
+    "method": "GET"
+  },
+  {
+    "path": "/archives/{root}",
+    "method": "GET"
+  },
+  {
+    "path": "/streams/{scope}",
+    "method": "GET"
+  }
+]

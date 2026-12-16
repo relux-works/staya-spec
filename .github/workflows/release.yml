@@ -1,0 +1,62 @@
+name: Signed specification release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify signed source and selected version
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-(draft|rc)\.[0-9]+)?$ ]]
+          git fetch --no-tags origin '+refs/heads/main:refs/staya/trusted-main'
+          git show refs/staya/trusted-main:ALLOWED_SIGNERS > "$RUNNER_TEMP/signers"
+          test "$(git cat-file -t "refs/tags/$TAG")" = tag
+          git -c gpg.ssh.allowedSignersFile="$RUNNER_TEMP/signers" verify-tag "refs/tags/$TAG"
+          test "$(git cat-file tag "refs/tags/$TAG" | sed -n '3s/^tag //p')" = "$TAG"
+          test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$(git rev-parse HEAD)"
+          git merge-base --is-ancestor HEAD refs/staya/trusted-main
+          git -c gpg.ssh.allowedSignersFile="$RUNNER_TEMP/signers" verify-commit HEAD
+          test "v$(jq -r .version spec-config.json)" = "$TAG"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - name: Render this specification from the verified tag
+        run: |
+          python -m pip install --require-hashes -r tools/requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends weasyprint poppler-utils fonts-dejavu-core
+          python tools/staya.py build --pdf --out build/public
+          cd build/public
+          sha256sum --check SHA256SUMS
+          pdftotext spec.pdf "$RUNNER_TEMP/reader.txt"
+          grep -F 'STY-TAG-004' "$RUNNER_TEMP/reader.txt"
+          grep -F 'STY-VIEW-005' "$RUNNER_TEMP/reader.txt"
+          grep -F 'STY-SHARE-001' "$RUNNER_TEMP/reader.txt"
+      - name: Attach every asset before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build/public
+          flags=()
+          if [[ "$TAG" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$TAG" --verify-tag --draft "${flags[@]}" --title "Staya Protocol $TAG" --notes-file changelog.md \
+            spec.pdf spec.md spec.html manifest.json SHA256SUMS rules.ndjson spec-graph.json openapi.json "staya-spec-$TAG.zip"
+          gh release edit "$TAG" --draft=false

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:staya:view:1",
+  "title": "Staya view",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "account",
+    "subscriptions",
+    "mode"
+  ],
+  "properties": {
+    "account": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "subscriptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 128
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "combined",
+        "single"
+      ]
+    },
+    "selected_scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "mode": {
+          "const": "single"
+        }
+      },
+      "required": [
+        "selected_scope"
+      ]
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "combined"
+        }
+      },
+      "not": {
+        "required": [
+          "selected_scope"
+        ]
+      }
+    }
+  ]
+}
