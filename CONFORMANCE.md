@@ -24,3 +24,7 @@ Implementations report an outcome and its evidence for each applicable rule. Rec
 ## Repeatability
 
 Publish the source revision, pinned dependency versions, class and network, observed heights, signed stream heads, test inputs and outcomes. Compare identical inputs. A local visibility policy may intentionally affect presentation. Independent clients must still agree on verified identities, signed evidence, raw public event IDs for the same declared scope, and the presence of gaps.
+
+## Public stream implementation target
+
+Clients and operators claiming `staya-public-stream/1` implement [chapter 11](spec/11-streams.md) alongside their class duties. A regular relay can deliver signed notes without providing the HTTP service. Declare supported routes, snapshot retention and the maximum permitted observation age. Run the [two-operator corpus](vectors/streams.json) and field exercises 1, 2 and 10. An isolated lab can use `fixture` observations. A live claim requires independent authority checks, native cursor isolation, explicit destination results and actual loss and recovery of an operator.

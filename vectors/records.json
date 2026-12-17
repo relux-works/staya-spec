@@ -191,5 +191,183 @@
       "archive_bytes": 826,
       "archive_sha256": "cc56202bc2ce5b77d09067c333c0eabe2d16cd6e08c932b3fc2d265bd9a52521"
     }
+  },
+  {
+    "schema": "bootstrap",
+    "valid": {
+      "type": "staya-bootstrap/1",
+      "network": "namecoin:regtest",
+      "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "observation": {
+        "height": 120,
+        "block_hash": "c3aa700718879dc13efd89dab75f0a7be9e2b4a9d242fc711ee12ea159bad994",
+        "observed_at": 1700000400,
+        "valid_until": 1700001000,
+        "assurance": "fixture"
+      },
+      "entries": [
+        {
+          "assignment": {
+            "community": "d5a3f1af3b78f456f5330705b3050c4d9be8509206645fddc588397789c57c79",
+            "community_epoch": 1,
+            "room": "walks",
+            "scope": "679c915ff892c2d1a213fefc47b5e01a5f6aead92c6e2b8d360131d99c258d9e",
+            "operator": "fcb8fd137828e8148602124b711df0ca473db58d806c05ca4185eafc37c9a7e1",
+            "operator_epoch": 1,
+            "revision": 3,
+            "policy_sha256": "580bb3997cdf5c7b35f0a8b425e75ac1d3a2832ddf31b22921f65e3b54901a4e",
+            "service_base": "https://ge.example/staya/v1",
+            "relay": "wss://ge.example/relay",
+            "mirror_origins": [],
+            "posting": "registered"
+          },
+          "proof": {
+            "statement_id": "da49b806d9272b75af2a12e38e6d2981a81c57d131863f6f34c8ec93be3689dd",
+            "statement_addr": "540597185efe50522544dc6ed6c953fd75dc499da33de632c641ceaca8dd3c26",
+            "service_binding_addr": "f3ec6d035794100bda95a9fa80431aa411ef7a24bbb7a8264c9c049de1b9bb5b",
+            "relay_binding_addr": "933505b84ef29991aeacd5a64ab5b09e1adfb1e8495f8faeaaad8f49a48a2bdf"
+          }
+        }
+      ]
+    },
+    "invalid": {
+      "type": "staya-bootstrap/1",
+      "network": "namecoin:regtest",
+      "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "observation": {
+        "height": 120,
+        "block_hash": "c3aa700718879dc13efd89dab75f0a7be9e2b4a9d242fc711ee12ea159bad994",
+        "observed_at": 1700000400,
+        "valid_until": 1700001000,
+        "assurance": "fixture"
+      },
+      "entries": [
+        {
+          "assignment": {
+            "community": "d5a3f1af3b78f456f5330705b3050c4d9be8509206645fddc588397789c57c79",
+            "community_epoch": 1,
+            "room": "walks",
+            "scope": "679c915ff892c2d1a213fefc47b5e01a5f6aead92c6e2b8d360131d99c258d9e",
+            "operator": "fcb8fd137828e8148602124b711df0ca473db58d806c05ca4185eafc37c9a7e1",
+            "operator_epoch": 1,
+            "revision": 3,
+            "policy_sha256": "580bb3997cdf5c7b35f0a8b425e75ac1d3a2832ddf31b22921f65e3b54901a4e",
+            "service_base": "https://ge.example/staya/v1",
+            "relay": "wss://ge.example/relay",
+            "mirror_origins": [],
+            "posting": "registered"
+          },
+          "proof": {
+            "statement_id": "da49b806d9272b75af2a12e38e6d2981a81c57d131863f6f34c8ec93be3689dd",
+            "statement_addr": "540597185efe50522544dc6ed6c953fd75dc499da33de632c641ceaca8dd3c26",
+            "service_binding_addr": "f3ec6d035794100bda95a9fa80431aa411ef7a24bbb7a8264c9c049de1b9bb5b",
+            "relay_binding_addr": "933505b84ef29991aeacd5a64ab5b09e1adfb1e8495f8faeaaad8f49a48a2bdf"
+          }
+        }
+      ],
+      "unexpected": true
+    }
+  },
+  {
+    "schema": "stream-page",
+    "valid": {
+      "type": "staya-page/1",
+      "network": "namecoin:regtest",
+      "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "observation": {
+        "height": 120,
+        "block_hash": "c3aa700718879dc13efd89dab75f0a7be9e2b4a9d242fc711ee12ea159bad994",
+        "observed_at": 1700000400,
+        "valid_until": 1700001000,
+        "assurance": "fixture"
+      },
+      "scope": "679c915ff892c2d1a213fefc47b5e01a5f6aead92c6e2b8d360131d99c258d9e",
+      "operator": "fcb8fd137828e8148602124b711df0ca473db58d806c05ca4185eafc37c9a7e1",
+      "revision": 3,
+      "policy_sha256": "580bb3997cdf5c7b35f0a8b425e75ac1d3a2832ddf31b22921f65e3b54901a4e",
+      "audience": "public",
+      "snapshot": "c21058fe38fca07f216aedd4349b19d3367d2cd7af8ab6a460e25da8b8acd774",
+      "items": [
+        {
+          "origin_scope": "679c915ff892c2d1a213fefc47b5e01a5f6aead92c6e2b8d360131d99c258d9e",
+          "event": {
+            "id": "00a58c3f437710ccff87e9f082022551cd62167e7fbfdaa6ec94c60aff90d189",
+            "pubkey": "0a3c17cd32d229117b70fe0a22b0664d85cc94cb8782178bc73a15bdcbc905b5",
+            "created_at": 1700000390,
+            "kind": 1,
+            "tags": [
+              [
+                "staya-scope",
+                "1",
+                "679c915ff892c2d1a213fefc47b5e01a5f6aead92c6e2b8d360131d99c258d9e"
+              ],
+              [
+                "staya-audience",
+                "1",
+                "public"
+              ]
+            ],
+            "content": "A quiet walk in Vake Park. Meet by the fountain at 09:00.",
+            "sig": "19e8d5efa3467ebacae55ce35641bc5f484227a189c8fe105e1663c64d7487b7d7b9bf8217a1e34f9ff6f37de2cd563e13b91249db6433e9a2c878649650df42"
+          }
+        }
+      ],
+      "next_cursor": "5734803bc9f0e3dcbe97c6b198a0c6bc"
+    },
+    "invalid": {
+      "type": "staya-page/1",
+      "network": "namecoin:regtest",
+      "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "observation": {
+        "height": 120,
+        "block_hash": "c3aa700718879dc13efd89dab75f0a7be9e2b4a9d242fc711ee12ea159bad994",
+        "observed_at": 1700000400,
+        "valid_until": 1700001000,
+        "assurance": "fixture"
+      },
+      "scope": "679c915ff892c2d1a213fefc47b5e01a5f6aead92c6e2b8d360131d99c258d9e",
+      "operator": "fcb8fd137828e8148602124b711df0ca473db58d806c05ca4185eafc37c9a7e1",
+      "revision": 3,
+      "policy_sha256": "580bb3997cdf5c7b35f0a8b425e75ac1d3a2832ddf31b22921f65e3b54901a4e",
+      "audience": "members",
+      "snapshot": "c21058fe38fca07f216aedd4349b19d3367d2cd7af8ab6a460e25da8b8acd774",
+      "items": [
+        {
+          "origin_scope": "679c915ff892c2d1a213fefc47b5e01a5f6aead92c6e2b8d360131d99c258d9e",
+          "event": {
+            "id": "00a58c3f437710ccff87e9f082022551cd62167e7fbfdaa6ec94c60aff90d189",
+            "pubkey": "0a3c17cd32d229117b70fe0a22b0664d85cc94cb8782178bc73a15bdcbc905b5",
+            "created_at": 1700000390,
+            "kind": 1,
+            "tags": [
+              [
+                "staya-scope",
+                "1",
+                "679c915ff892c2d1a213fefc47b5e01a5f6aead92c6e2b8d360131d99c258d9e"
+              ],
+              [
+                "staya-audience",
+                "1",
+                "public"
+              ]
+            ],
+            "content": "A quiet walk in Vake Park. Meet by the fountain at 09:00.",
+            "sig": "19e8d5efa3467ebacae55ce35641bc5f484227a189c8fe105e1663c64d7487b7d7b9bf8217a1e34f9ff6f37de2cd563e13b91249db6433e9a2c878649650df42"
+          }
+        }
+      ],
+      "next_cursor": "5734803bc9f0e3dcbe97c6b198a0c6bc"
+    }
+  },
+  {
+    "schema": "stream-error",
+    "valid": {
+      "type": "staya-stream-error/1",
+      "code": "CURSOR_STALE"
+    },
+    "invalid": {
+      "type": "staya-stream-error/1",
+      "code": "OK"
+    }
   }
 ]

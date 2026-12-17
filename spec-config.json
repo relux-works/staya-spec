@@ -1,6 +1,6 @@
 {
   "name": "Staya Protocol",
-  "version": "0.1.0-draft.1",
+  "version": "0.1.0-draft.2",
   "language": "en",
   "status": "draft",
   "dependencies": {
@@ -93,6 +93,16 @@
       "requires": [
         "model"
       ]
+    },
+    {
+      "id": "streams",
+      "file": "spec/11-streams.md",
+      "requires": [
+        "clients",
+        "network",
+        "messaging",
+        "api"
+      ]
     }
   ],
   "classes": {
@@ -108,13 +118,15 @@
       "moderation",
       "credentials",
       "messaging",
-      "api"
+      "api",
+      "streams"
     ],
     "operator": [
       "communities",
       "disclosure",
       "moderation",
-      "api"
+      "api",
+      "streams"
     ],
     "relay": [
       "network",

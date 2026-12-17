@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 from markdown_it import MarkdownIt
 
 import examples
+import streams
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,6 +85,7 @@ def check():
                for route, handlers in api["paths"].items() for verb in handlers]
     examples.expect(methods, read("registry/operations.json"), "operation registry")
     examples.expect(len(methods), 16, "operator surface")
+    streams.run(ROOT, validators, api)
     for name in ("README.md", "AGENTS.md", *EXTRA, *(c["file"] for c in chapters), "vectors/README.md", "vectors/FIELD.md"):
         file = ROOT / name
         for url in re.findall(r"\]\(([^)]+)\)", file.read_text()):

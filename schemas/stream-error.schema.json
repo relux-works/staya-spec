@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:staya:stream-error:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "code"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "staya-stream-error/1"
+    },
+    "code": {
+      "type": "string",
+      "enum": [
+        "INVALID_REQUEST",
+        "ACCESS_DENIED",
+        "SCOPE_UNKNOWN",
+        "CURSOR_STALE",
+        "POLICY_CHANGED",
+        "ASSIGNMENT_CHANGED",
+        "SOURCE_UNAVAILABLE"
+      ]
+    }
+  }
+}

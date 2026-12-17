@@ -2,7 +2,7 @@
 
 Staya lets local pet communities recognize each other's members, serve the same public pet identity and check who can act for it. A visitor can scan a collar without an account. One client can watch several communities together or switch to a single feed.
 
-**English specification · 0.1.0-draft.1 · proposal.** This repository defines the application protocol and its conformance examples. It is the source for the [technical portal](https://github.com/relux-works/staya-landing). The target implementation is open to independent clients and operators.
+**English specification · 0.1.0-draft.2 · proposal.** This repository defines the application protocol and its conformance examples. It is the source for the [technical portal](https://github.com/relux-works/staya-landing). The [reference project](https://github.com/relux-works/staya) and independent clients consume the same published contracts.
 
 ## Read in this order
 
@@ -20,6 +20,7 @@ Start with [scope and conventions](spec/00-model.md). Follow the roles you imple
 | How are professional claims checked? | [Practitioner status](spec/08-credentials.md) |
 | How do private conversations work? | [Messaging and translation](spec/09-messaging.md) |
 | How can another implementation participate? | [Operator API](spec/10-api.md) and [OpenAPI](api/openapi.json) |
+| How do two operators serve one reader? | [Public streams](spec/11-streams.md) and [signed fixtures](vectors/streams.json) |
 
 The pinned [SealLink revision](https://github.com/relux-works/seallink-spec/tree/9abfe735c417efbc908a0e4c7a40f26bf2eabf57) supplies the reference wire and controller rules. [Dependency status](DEPENDENCIES.md) records which integrations require further agreement. The Staya examples model application decisions, including identity and status observations supplied by the caller. They do not certify production deployments.
 

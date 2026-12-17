@@ -12,3 +12,7 @@ The immutable inputs are recorded in [spec-config.json](spec-config.json). A nor
 | Private group delivery | [RFC 9420](https://www.rfc-editor.org/rfc/rfc9420.html) and [RFC 9750](https://www.rfc-editor.org/rfc/rfc9750.html). Client and operator obligations are in the messaging profile. |
 
 A client that lacks a required proof path reports unsupported or unavailable as applicable. Implementers can exercise the application model with explicitly synthetic observations. Never promote a test source to live authority. The Staya API identifies the issuer, network, observation and trust mode before a client acts.
+
+## Draft.2 stream integration
+
+The live profile needs a selected SealLink statement and two operator transport bindings under current `sets.certs`. These are 4A integration requirements beyond the pinned controller baseline. Use the exact landed revision and qualification evidence in a future dependency update. The current examples verify Nostr signatures and exercise application policy using synthetic appointments. They grant no operator authority. Directory entries contain public metadata only. Keep the community list, chosen persona and cursor state local to the reader.
