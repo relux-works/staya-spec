@@ -26,6 +26,8 @@ body{max-width:48rem;margin:3rem auto;padding:0 1.2rem;font:18px/1.62 Georgia,se
 h1,h2,h3,nav,th{font-family:system-ui,sans-serif;line-height:1.18}
 h1{font-size:2rem;margin-top:2em;border-top:2px solid #087366;padding-top:.65em}
 h2{font-size:1.4rem;margin-top:1.7em}a,code{color:#02635d}code{font-size:.85em;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef5f2;padding:.75em}
+td,th{overflow-wrap:anywhere}
 table{width:100%;border-collapse:collapse;font:15px/1.45 system-ui,sans-serif}
 td,th{text-align:left;vertical-align:top;padding:.6em;border:1px solid #becfcb}tr{break-inside:avoid}
 th{background:#eaf3ed}nav{line-height:1.65}p strong:first-child{color:#00645b}
