@@ -369,5 +369,221 @@
       "type": "staya-stream-error/1",
       "code": "OK"
     }
+  },
+  {
+    "schema": "governance",
+    "valid": {
+      "type": "staya-charter/1",
+      "context": {
+        "network": "namecoin:regtest",
+        "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+        "name": "staya/vake",
+        "registration": {
+          "txid": "1e2798f1803aff8ac687b5c1a447fbe2a3b53fb3bcd7d602fca27cc24b4f670f",
+          "vout": 0
+        },
+        "actor_id": "ad9e5de07d02594650e44acf35e97d60354b4afb511fd3aa1d51dfbb0a77966f",
+        "controller_epoch": 1
+      },
+      "terms_digest": "8af064956011d43ecf75911480ac63cd216ff63a00a239dc8df381cce2b0791b",
+      "authority_rules": "55211218aa17c097616f51532518baa9dbad7dd21c90baab5546e5602fb6d0b0",
+      "independence_policy": "4a2f73cc1a835a515c28b324091e0dc90baa846640c407e9e416532d6130c2f8",
+      "appeal_policy": "061eadc10c4b1ce869fcae408e280f062ef76f07e0e01fc02d5de6b7de483152",
+      "retention_policy": "ba933a1ef83d00ae1703b8c89ab7d501155674c82983481420e9dfcc10a59ffc",
+      "moderation_policy": "f13f56d8becff6cd380324e9186e8eb4fce5a911cf1ea869381a59d06a3ca1fa",
+      "exit_policy": "ed663ece848239ea5f0d8cae9e0781f4e68272e93820ae4dcf76255464eda85f",
+      "revision": 1,
+      "model": "cooperative",
+      "ratification": "core",
+      "policy_index": "70f7b5e25691f53b1bbedca67b4617ee71f883b2b418de7bf9b863e1865a9273",
+      "decisions": {
+        "intake": {
+          "minimum": 1,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "admit": {
+          "minimum": 1,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "expel": {
+          "minimum": 3,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "temporary_hide": {
+          "minimum": 1,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "sustained_hide": {
+          "minimum": 2,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "appeal": {
+          "minimum": 2,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "operator": {
+          "minimum": 3,
+          "electors": "heads_and_weight",
+          "delay_blocks": 4320
+        },
+        "signer": {
+          "minimum": 3,
+          "electors": "heads_and_weight",
+          "delay_blocks": 4320
+        },
+        "charter": {
+          "minimum": 3,
+          "electors": "heads_and_weight",
+          "delay_blocks": 4320
+        },
+        "spending": {
+          "minimum": 1,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "recover": {
+          "minimum": 3,
+          "electors": "heads_and_weight",
+          "delay_blocks": 4320
+        },
+        "transfer": {
+          "minimum": 3,
+          "electors": "heads_and_weight",
+          "delay_blocks": 4320
+        }
+      },
+      "visibility": "listed",
+      "election": {
+        "procedure": "two-counts/1",
+        "franchise": "person",
+        "registrar_policy": "3954dc89d0215f8d37c2448c919b8654a9567a58d471d140214aa35219c98474",
+        "first_checkpoint": 0,
+        "checkpoint_interval": 144,
+        "freeze_lag": 288,
+        "review_blocks": 144,
+        "poll_blocks": 432,
+        "execution_blocks": 10080,
+        "retry_delay": 864,
+        "reconfirmation": true,
+        "adapter": "20741027223520ee040d13dbd40efe5ff426e6b31707f2f767e9b8e3240a23a8",
+        "ballot_access": "audited"
+      },
+      "recovery_policy": "bd2198de579a01078db014a6c8186e5a61a45327293a63efea40905e740733c9",
+      "acceptance_window": 4320,
+      "activate_after": 1000
+    },
+    "invalid": {
+      "type": "staya-charter/1",
+      "context": {
+        "network": "namecoin:regtest",
+        "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+        "name": "staya/vake",
+        "registration": {
+          "txid": "1e2798f1803aff8ac687b5c1a447fbe2a3b53fb3bcd7d602fca27cc24b4f670f",
+          "vout": 0
+        },
+        "actor_id": "ad9e5de07d02594650e44acf35e97d60354b4afb511fd3aa1d51dfbb0a77966f",
+        "controller_epoch": 1
+      },
+      "terms_digest": "8af064956011d43ecf75911480ac63cd216ff63a00a239dc8df381cce2b0791b",
+      "authority_rules": "55211218aa17c097616f51532518baa9dbad7dd21c90baab5546e5602fb6d0b0",
+      "independence_policy": "4a2f73cc1a835a515c28b324091e0dc90baa846640c407e9e416532d6130c2f8",
+      "appeal_policy": "061eadc10c4b1ce869fcae408e280f062ef76f07e0e01fc02d5de6b7de483152",
+      "retention_policy": "ba933a1ef83d00ae1703b8c89ab7d501155674c82983481420e9dfcc10a59ffc",
+      "moderation_policy": "f13f56d8becff6cd380324e9186e8eb4fce5a911cf1ea869381a59d06a3ca1fa",
+      "exit_policy": "ed663ece848239ea5f0d8cae9e0781f4e68272e93820ae4dcf76255464eda85f",
+      "revision": 1,
+      "model": "cooperative",
+      "ratification": "core",
+      "policy_index": "70f7b5e25691f53b1bbedca67b4617ee71f883b2b418de7bf9b863e1865a9273",
+      "decisions": {
+        "intake": {
+          "minimum": 1,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "admit": {
+          "minimum": 1,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "expel": {
+          "minimum": 3,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "temporary_hide": {
+          "minimum": 1,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "sustained_hide": {
+          "minimum": 2,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "appeal": {
+          "minimum": 2,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "operator": {
+          "minimum": 3,
+          "electors": "heads_and_weight",
+          "delay_blocks": 4320
+        },
+        "signer": {
+          "minimum": 3,
+          "electors": "heads_and_weight",
+          "delay_blocks": 4320
+        },
+        "charter": {
+          "minimum": 3,
+          "electors": "heads_and_weight",
+          "delay_blocks": 4320
+        },
+        "spending": {
+          "minimum": 1,
+          "electors": "none",
+          "delay_blocks": 0
+        },
+        "recover": {
+          "minimum": 3,
+          "electors": "heads_and_weight",
+          "delay_blocks": 4320
+        },
+        "transfer": {
+          "minimum": 3,
+          "electors": "heads_and_weight",
+          "delay_blocks": 4320
+        }
+      },
+      "visibility": "listed",
+      "election": {
+        "procedure": "two-counts/1",
+        "franchise": "person",
+        "registrar_policy": "3954dc89d0215f8d37c2448c919b8654a9567a58d471d140214aa35219c98474",
+        "first_checkpoint": 0,
+        "checkpoint_interval": 144,
+        "freeze_lag": 288,
+        "review_blocks": 144,
+        "poll_blocks": 432,
+        "execution_blocks": 10080,
+        "retry_delay": 864,
+        "reconfirmation": true,
+        "adapter": "20741027223520ee040d13dbd40efe5ff426e6b31707f2f767e9b8e3240a23a8",
+        "ballot_access": "audited"
+      },
+      "recovery_policy": "bd2198de579a01078db014a6c8186e5a61a45327293a63efea40905e740733c9",
+      "acceptance_window": 4320,
+      "activate_after": 1000,
+      "previous": "cfb9810e41d38c72c5a4dfab08c1e85cca0b74d1f62af867d4b56309e61232d6"
+    }
   }
 ]

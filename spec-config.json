@@ -1,12 +1,12 @@
 {
   "name": "Staya Protocol",
-  "version": "0.1.0-draft.2",
+  "version": "0.1.0-draft.3",
   "language": "en",
   "status": "draft",
   "dependencies": {
     "seallink": {
       "repository": "relux-works/seallink-spec",
-      "revision": "9abfe735c417efbc908a0e4c7a40f26bf2eabf57",
+      "revision": "7af01e2070c80dcd2feb7f4f96972f3d6ebf960d",
       "profile": "seallink_v2"
     },
     "nostr": {
@@ -103,6 +103,49 @@
         "messaging",
         "api"
       ]
+    },
+    {
+      "id": "governance",
+      "file": "spec/12-charters-and-authority.md",
+      "requires": [
+        "communities",
+        "api"
+      ]
+    },
+    {
+      "id": "rolls",
+      "file": "spec/13-membership-and-recovery.md",
+      "requires": [
+        "governance",
+        "disclosure",
+        "network"
+      ]
+    },
+    {
+      "id": "elections",
+      "file": "spec/14-elections.md",
+      "requires": [
+        "rolls",
+        "credentials"
+      ]
+    },
+    {
+      "id": "recourse",
+      "file": "spec/15-publication-and-recourse.md",
+      "requires": [
+        "governance",
+        "streams",
+        "moderation"
+      ]
+    },
+    {
+      "id": "succession",
+      "file": "spec/16-exit-and-forks.md",
+      "requires": [
+        "elections",
+        "recourse",
+        "messaging"
+      ]
     }
   ],
   "classes": {
@@ -140,6 +183,13 @@
     "issuer": [
       "credentials",
       "api"
+    ],
+    "community": [
+      "governance",
+      "rolls",
+      "elections",
+      "recourse",
+      "succession"
     ]
   }
 }

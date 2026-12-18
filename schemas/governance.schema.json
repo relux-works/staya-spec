@@ -1,0 +1,3588 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:staya:governance:1",
+  "title": "Community continuity records",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Charter"
+    },
+    {
+      "$ref": "#/$defs/Authority"
+    },
+    {
+      "$ref": "#/$defs/Head"
+    },
+    {
+      "$ref": "#/$defs/Approval"
+    },
+    {
+      "$ref": "#/$defs/Ratification"
+    },
+    {
+      "$ref": "#/$defs/Candidate"
+    },
+    {
+      "$ref": "#/$defs/Transition"
+    },
+    {
+      "$ref": "#/$defs/Acceptance"
+    },
+    {
+      "$ref": "#/$defs/RosterChange"
+    },
+    {
+      "$ref": "#/$defs/Directory"
+    },
+    {
+      "$ref": "#/$defs/DirectoryPage"
+    },
+    {
+      "$ref": "#/$defs/Backup"
+    },
+    {
+      "$ref": "#/$defs/Restore"
+    },
+    {
+      "$ref": "#/$defs/Motion"
+    },
+    {
+      "$ref": "#/$defs/Roll"
+    },
+    {
+      "$ref": "#/$defs/Eligibility"
+    },
+    {
+      "$ref": "#/$defs/Credit"
+    },
+    {
+      "$ref": "#/$defs/Ballot"
+    },
+    {
+      "$ref": "#/$defs/SignedBallot"
+    },
+    {
+      "$ref": "#/$defs/Result"
+    },
+    {
+      "$ref": "#/$defs/Promise"
+    },
+    {
+      "$ref": "#/$defs/Interval"
+    },
+    {
+      "$ref": "#/$defs/Disposition"
+    },
+    {
+      "$ref": "#/$defs/Case"
+    },
+    {
+      "$ref": "#/$defs/Package"
+    },
+    {
+      "$ref": "#/$defs/Fork"
+    },
+    {
+      "$ref": "#/$defs/RecoveryDescriptor"
+    },
+    {
+      "$ref": "#/$defs/Support"
+    },
+    {
+      "$ref": "#/$defs/RecoveryReport"
+    },
+    {
+      "$ref": "#/$defs/Nonexecution"
+    },
+    {
+      "$ref": "#/$defs/Mandate"
+    },
+    {
+      "$ref": "#/$defs/RollPage"
+    },
+    {
+      "$ref": "#/$defs/EvidenceReference"
+    },
+    {
+      "$ref": "#/$defs/PolicyCommitment"
+    }
+  ],
+  "$defs": {
+    "Digest": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "Label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9._-]{0,63}(?![\\s\\S])"
+    },
+    "Community": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "network",
+        "genesis",
+        "name",
+        "registration",
+        "actor_id",
+        "controller_epoch"
+      ],
+      "properties": {
+        "network": {
+          "enum": [
+            "namecoin:main",
+            "namecoin:regtest"
+          ]
+        },
+        "genesis": {
+          "$ref": "#/$defs/Digest"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[^\\x00\\r\\n]+(?![\\s\\S])"
+        },
+        "registration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "txid",
+            "vout"
+          ],
+          "properties": {
+            "txid": {
+              "$ref": "#/$defs/Digest"
+            },
+            "vout": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          }
+        },
+        "actor_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "controller_epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "Actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_id",
+        "controller_epoch"
+      ],
+      "properties": {
+        "actor_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "controller_epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "Block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "height",
+        "block_hash"
+      ],
+      "properties": {
+        "height": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "block_hash": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "Appointment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operator",
+        "scope",
+        "assignment_revision",
+        "policy_digest"
+      ],
+      "properties": {
+        "operator": {
+          "$ref": "#/$defs/Actor"
+        },
+        "scope": {
+          "$ref": "#/$defs/Digest"
+        },
+        "assignment_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "policy_digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "Quorum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum",
+        "electors",
+        "delay_blocks"
+      ],
+      "properties": {
+        "minimum": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "electors": {
+          "enum": [
+            "none",
+            "heads_and_weight",
+            "heads_weight_constituents"
+          ]
+        },
+        "delay_blocks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "Decisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intake",
+        "admit",
+        "expel",
+        "temporary_hide",
+        "sustained_hide",
+        "appeal",
+        "operator",
+        "signer",
+        "charter",
+        "spending",
+        "recover",
+        "transfer"
+      ],
+      "properties": {
+        "intake": {
+          "$ref": "#/$defs/Quorum"
+        },
+        "admit": {
+          "$ref": "#/$defs/Quorum"
+        },
+        "expel": {
+          "$ref": "#/$defs/Quorum"
+        },
+        "temporary_hide": {
+          "$ref": "#/$defs/Quorum"
+        },
+        "sustained_hide": {
+          "$ref": "#/$defs/Quorum"
+        },
+        "appeal": {
+          "$ref": "#/$defs/Quorum"
+        },
+        "operator": {
+          "$ref": "#/$defs/Quorum"
+        },
+        "signer": {
+          "$ref": "#/$defs/Quorum"
+        },
+        "charter": {
+          "$ref": "#/$defs/Quorum"
+        },
+        "spending": {
+          "$ref": "#/$defs/Quorum"
+        },
+        "recover": {
+          "$ref": "#/$defs/Quorum"
+        },
+        "transfer": {
+          "$ref": "#/$defs/Quorum"
+        }
+      }
+    },
+    "Seat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seat",
+        "signer",
+        "domain",
+        "key_sha256"
+      ],
+      "properties": {
+        "seat": {
+          "$ref": "#/$defs/Label"
+        },
+        "signer": {
+          "$ref": "#/$defs/Actor"
+        },
+        "domain": {
+          "$ref": "#/$defs/Digest"
+        },
+        "key_sha256": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "Branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_sha256",
+        "threshold",
+        "seats"
+      ],
+      "properties": {
+        "policy_sha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "threshold": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "seats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Seat"
+          }
+        }
+      }
+    },
+    "Powers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "control",
+        "manifest",
+        "grant",
+        "recovery",
+        "member_seal",
+        "appointments",
+        "appeal",
+        "registry_restore",
+        "archive"
+      ],
+      "properties": {
+        "name": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Branch"
+          }
+        },
+        "control": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Branch"
+          }
+        },
+        "manifest": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Branch"
+          }
+        },
+        "grant": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Branch"
+          }
+        },
+        "recovery": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Branch"
+          }
+        },
+        "member_seal": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Branch"
+          }
+        },
+        "appointments": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Branch"
+          }
+        },
+        "appeal": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Branch"
+          }
+        },
+        "registry_restore": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Branch"
+          }
+        },
+        "archive": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Branch"
+          }
+        }
+      }
+    },
+    "ElectionTerms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "procedure",
+        "franchise",
+        "registrar_policy",
+        "first_checkpoint",
+        "checkpoint_interval",
+        "freeze_lag",
+        "review_blocks",
+        "poll_blocks",
+        "execution_blocks",
+        "retry_delay",
+        "reconfirmation",
+        "adapter",
+        "ballot_access"
+      ],
+      "properties": {
+        "procedure": {
+          "const": "two-counts/1"
+        },
+        "franchise": {
+          "enum": [
+            "member",
+            "person"
+          ]
+        },
+        "registrar_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "first_checkpoint": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "checkpoint_interval": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "freeze_lag": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "review_blocks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "poll_blocks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "execution_blocks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "retry_delay": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "reconfirmation": {
+          "type": "boolean"
+        },
+        "adapter": {
+          "$ref": "#/$defs/Digest"
+        },
+        "ballot_access": {
+          "enum": [
+            "audited",
+            "published",
+            "external_proof"
+          ]
+        }
+      }
+    },
+    "Charter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "revision",
+        "model",
+        "ratification",
+        "terms_digest",
+        "authority_rules",
+        "policy_index",
+        "decisions",
+        "election",
+        "visibility",
+        "moderation_policy",
+        "independence_policy",
+        "appeal_policy",
+        "exit_policy",
+        "retention_policy",
+        "recovery_policy",
+        "acceptance_window",
+        "activate_after"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-charter/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "previous": {
+          "$ref": "#/$defs/Digest"
+        },
+        "model": {
+          "enum": [
+            "owner",
+            "council",
+            "cooperative",
+            "federated",
+            "direct"
+          ]
+        },
+        "ratification": {
+          "enum": [
+            "core",
+            "contracts-v1"
+          ]
+        },
+        "terms_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "authority_rules": {
+          "$ref": "#/$defs/Digest"
+        },
+        "policy_index": {
+          "$ref": "#/$defs/Digest"
+        },
+        "decisions": {
+          "$ref": "#/$defs/Decisions"
+        },
+        "election": {
+          "$ref": "#/$defs/ElectionTerms"
+        },
+        "visibility": {
+          "enum": [
+            "confidential",
+            "listed",
+            "enumerable"
+          ]
+        },
+        "moderation_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "independence_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "appeal_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "exit_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "retention_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "recovery_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "acceptance_window": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "activate_after": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "revision": {
+                "const": 1
+              }
+            },
+            "required": [
+              "revision"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous"
+            ]
+          }
+        }
+      ]
+    },
+    "Authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "sequence",
+        "powers",
+        "seats_commitment",
+        "authority_rules",
+        "independence_evidence",
+        "valid_from",
+        "valid_until"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-authority/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "previous": {
+          "$ref": "#/$defs/Digest"
+        },
+        "powers": {
+          "$ref": "#/$defs/Powers"
+        },
+        "seats_commitment": {
+          "$ref": "#/$defs/Digest"
+        },
+        "authority_rules": {
+          "$ref": "#/$defs/Digest"
+        },
+        "independence_evidence": {
+          "$ref": "#/$defs/Digest"
+        },
+        "valid_from": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "valid_until": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sequence": {
+                "const": 1
+              }
+            },
+            "required": [
+              "sequence"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous"
+            ]
+          }
+        }
+      ]
+    },
+    "Head": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "sequence",
+        "revision",
+        "charter_id",
+        "authority_id",
+        "ratification_id",
+        "activation_height"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-charter-head/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "previous": {
+          "$ref": "#/$defs/Digest"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "charter_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "authority_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "ratification_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "contract_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "activation_height": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sequence": {
+                "const": 1
+              }
+            },
+            "required": [
+              "sequence"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous"
+            ]
+          }
+        }
+      ]
+    },
+    "Approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "candidate_id",
+        "decision_number",
+        "actor",
+        "capacity",
+        "decision",
+        "not_before",
+        "not_after"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-approval/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "candidate_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "prior_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "decision_number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "#/$defs/Actor"
+        },
+        "capacity": {
+          "$ref": "#/$defs/Label"
+        },
+        "decision": {
+          "enum": [
+            "approve",
+            "reject",
+            "accept_custody"
+          ]
+        },
+        "not_before": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "not_after": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "Ratification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "candidate_id",
+        "decision_number",
+        "approval_addresses",
+        "review_id",
+        "observation"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-ratification/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "candidate_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "prior_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "decision_number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "approval_addresses": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "result_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "agreement_proof": {
+          "$ref": "#/$defs/Digest"
+        },
+        "review_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "observation": {
+          "$ref": "#/$defs/Block"
+        }
+      }
+    },
+    "Candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "prior_head",
+        "prior_authority",
+        "proposed_authority",
+        "proposed_charter",
+        "operation",
+        "scope",
+        "terms_digest",
+        "transition_plan"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-candidate/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "prior_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "prior_authority": {
+          "$ref": "#/$defs/Digest"
+        },
+        "proposed_authority": {
+          "$ref": "#/$defs/Digest"
+        },
+        "proposed_charter": {
+          "$ref": "#/$defs/Digest"
+        },
+        "operation": {
+          "enum": [
+            "intake",
+            "admit",
+            "expel",
+            "temporary_hide",
+            "sustained_hide",
+            "appeal",
+            "operator",
+            "signer",
+            "charter",
+            "spending",
+            "recover",
+            "transfer"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/Digest"
+        },
+        "terms_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "transition_plan": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "Transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "prior_head",
+        "prior_authority",
+        "proposed_authority",
+        "candidate_id",
+        "charter_id",
+        "motion_id",
+        "kind",
+        "prior_name_outpoint",
+        "next_name_policy",
+        "next_script_sha256",
+        "next_controller",
+        "approval_addresses",
+        "activation_after",
+        "execute_before"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-transition/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "prior_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "prior_authority": {
+          "$ref": "#/$defs/Digest"
+        },
+        "proposed_authority": {
+          "$ref": "#/$defs/Digest"
+        },
+        "candidate_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "charter_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "motion_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "result_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "kind": {
+          "enum": [
+            "same_actor_rotation",
+            "epoch_transition",
+            "operator_cutover"
+          ]
+        },
+        "prior_name_outpoint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "txid",
+            "vout"
+          ],
+          "properties": {
+            "txid": {
+              "$ref": "#/$defs/Digest"
+            },
+            "vout": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          }
+        },
+        "next_name_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "next_script_sha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "next_controller": {
+          "$ref": "#/$defs/Digest"
+        },
+        "successor_proof": {
+          "$ref": "#/$defs/Digest"
+        },
+        "approval_addresses": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "activation_after": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "execute_before": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "Acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "subject",
+        "entry_id",
+        "charter_id",
+        "rights_digest",
+        "statement_id",
+        "visibility",
+        "consent",
+        "accepted_at"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-acceptance/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "subject": {
+          "$ref": "#/$defs/Actor"
+        },
+        "entry_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "charter_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "rights_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "statement_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "visibility": {
+          "enum": [
+            "confidential",
+            "listed",
+            "enumerable"
+          ]
+        },
+        "consent": {
+          "enum": [
+            "private",
+            "publish_entry"
+          ]
+        },
+        "accepted_at": {
+          "$ref": "#/$defs/Block"
+        },
+        "disclose_until": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "consent": {
+                "const": "publish_entry"
+              }
+            },
+            "required": [
+              "consent"
+            ]
+          },
+          "then": {
+            "required": [
+              "disclose_until"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "disclose_until"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "visibility": {
+                "const": "confidential"
+              }
+            },
+            "required": [
+              "visibility"
+            ]
+          },
+          "then": {
+            "properties": {
+              "consent": {
+                "const": "private"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "visibility": {
+                "const": "enumerable"
+              }
+            },
+            "required": [
+              "visibility"
+            ]
+          },
+          "then": {
+            "properties": {
+              "consent": {
+                "const": "publish_entry"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RosterChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "sequence",
+        "prior_state",
+        "next_state",
+        "reason",
+        "decision_id",
+        "evidence_id",
+        "effective_at",
+        "observed_at",
+        "changes"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-roster-change/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "previous": {
+          "$ref": "#/$defs/Digest"
+        },
+        "prior_state": {
+          "$ref": "#/$defs/Digest"
+        },
+        "next_state": {
+          "$ref": "#/$defs/Digest"
+        },
+        "reason": {
+          "$ref": "#/$defs/Label"
+        },
+        "decision_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "evidence_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "effective_at": {
+          "$ref": "#/$defs/Block"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/Block"
+        },
+        "changes": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sequence": {
+                "const": 1
+              }
+            },
+            "required": [
+              "sequence"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous"
+            ]
+          }
+        }
+      ]
+    },
+    "Directory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "sequence",
+        "head_id",
+        "charter_id",
+        "visibility",
+        "snapshot",
+        "count",
+        "pages"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-member-directory/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "previous": {
+          "$ref": "#/$defs/Digest"
+        },
+        "head_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "charter_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "visibility": {
+          "enum": [
+            "listed",
+            "enumerable"
+          ]
+        },
+        "snapshot": {
+          "$ref": "#/$defs/Block"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "mask_seed": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sequence": {
+                "const": 1
+              }
+            },
+            "required": [
+              "sequence"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "visibility": {
+                "const": "enumerable"
+              }
+            },
+            "required": [
+              "visibility"
+            ]
+          },
+          "then": {
+            "required": [
+              "mask_seed"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "mask_seed"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "ListedMember": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject",
+        "entry_id",
+        "statement_id",
+        "consent_id",
+        "proof"
+      ],
+      "properties": {
+        "subject": {
+          "$ref": "#/$defs/Actor"
+        },
+        "entry_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "statement_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "consent_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "proof": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "DirectoryPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "head_id",
+        "number",
+        "rows"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-member-page/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "head_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ListedMember"
+          }
+        }
+      }
+    },
+    "RecoveryHeader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generation",
+        "volume",
+        "volumes",
+        "from_position",
+        "journal_position",
+        "journal_commitment",
+        "witness_id",
+        "member_head",
+        "certificate_head",
+        "receipts_root",
+        "context",
+        "charter_id",
+        "snapshot",
+        "release_policy",
+        "suite",
+        "suite_digest",
+        "threshold",
+        "custodians"
+      ],
+      "properties": {
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "volume": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "volumes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "prior_checkpoint": {
+          "$ref": "#/$defs/Digest"
+        },
+        "from_position": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "journal_position": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "journal_commitment": {
+          "$ref": "#/$defs/Digest"
+        },
+        "witness_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "member_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "certificate_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "receipts_root": {
+          "$ref": "#/$defs/Digest"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "charter_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/Block"
+        },
+        "release_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "suite": {
+          "enum": [
+            "offline-shares/1",
+            "external/1"
+          ]
+        },
+        "suite_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "threshold": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16
+        },
+        "custodians": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Actor"
+          }
+        }
+      }
+    },
+    "Backup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "header",
+        "ciphertext_sha256",
+        "ciphertext_bytes",
+        "store_receipts"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-registry-backup/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "header": {
+          "$ref": "#/$defs/RecoveryHeader"
+        },
+        "ciphertext_sha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "ciphertext_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "store_receipts": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        }
+      }
+    },
+    "Restore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "backups",
+        "old_token",
+        "new_token",
+        "witnessed_position",
+        "witnessed_commitment",
+        "delta_log",
+        "release_approvals",
+        "reconciliation_id",
+        "independent_audit",
+        "observed_at"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-registry-restore/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "backups": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "old_token": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "new_token": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "witnessed_position": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "witnessed_commitment": {
+          "$ref": "#/$defs/Digest"
+        },
+        "delta_log": {
+          "$ref": "#/$defs/Digest"
+        },
+        "release_approvals": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "reconciliation_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "independent_audit": {
+          "$ref": "#/$defs/Digest"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/Block"
+        }
+      }
+    },
+    "Motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "number",
+        "prior_head",
+        "operation",
+        "scope",
+        "proposal",
+        "election_authority",
+        "review_policy",
+        "conflict_policy",
+        "notice",
+        "snapshot",
+        "horizon",
+        "challenge_end",
+        "opens",
+        "closes",
+        "execute_before",
+        "method"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-motion/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "previous": {
+          "$ref": "#/$defs/Digest"
+        },
+        "prior_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "operation": {
+          "enum": [
+            "intake",
+            "admit",
+            "expel",
+            "temporary_hide",
+            "sustained_hide",
+            "appeal",
+            "operator",
+            "signer",
+            "charter",
+            "spending",
+            "recover",
+            "transfer"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/Digest"
+        },
+        "proposal": {
+          "$ref": "#/$defs/Digest"
+        },
+        "election_authority": {
+          "$ref": "#/$defs/Actor"
+        },
+        "review_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "conflict_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "notice": {
+          "$ref": "#/$defs/Block"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/Block"
+        },
+        "horizon": {
+          "$ref": "#/$defs/Block"
+        },
+        "challenge_end": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "opens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "closes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "execute_before": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "method": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "number": {
+                "const": 1
+              }
+            },
+            "required": [
+              "number"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous"
+            ]
+          }
+        }
+      ]
+    },
+    "Roll": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "motion_id",
+        "snapshot",
+        "horizon",
+        "source_head",
+        "revision",
+        "roll_root",
+        "eligible",
+        "total_weight",
+        "constituents",
+        "scoring",
+        "check",
+        "review_id",
+        "audit",
+        "key_registry"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-electorate/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "motion_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/Block"
+        },
+        "horizon": {
+          "$ref": "#/$defs/Block"
+        },
+        "source_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "previous": {
+          "$ref": "#/$defs/Digest"
+        },
+        "roll_root": {
+          "$ref": "#/$defs/Digest"
+        },
+        "eligible": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "total_weight": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "constituents": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "scoring": {
+          "const": "two-counts/1"
+        },
+        "check": {
+          "enum": [
+            "attested",
+            "enumerated"
+          ]
+        },
+        "review_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "audit": {
+          "$ref": "#/$defs/Digest"
+        },
+        "key_registry": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "revision": {
+                "const": 1
+              }
+            },
+            "required": [
+              "revision"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous"
+            ]
+          }
+        }
+      ]
+    },
+    "Eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "term",
+        "policy_id",
+        "slot_commitment",
+        "holder_key",
+        "issued_at",
+        "valid_until"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-eligibility/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "term": {
+          "$ref": "#/$defs/Digest"
+        },
+        "policy_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "slot_commitment": {
+          "$ref": "#/$defs/Digest"
+        },
+        "holder_key": {
+          "$ref": "#/$defs/Digest"
+        },
+        "replaces": {
+          "$ref": "#/$defs/Digest"
+        },
+        "issued_at": {
+          "$ref": "#/$defs/Block"
+        },
+        "valid_until": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "Credit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "reference",
+        "holder_commitment",
+        "category",
+        "completed",
+        "receipt",
+        "endorsement_addresses"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-contribution/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "reference": {
+          "$ref": "#/$defs/Digest"
+        },
+        "holder_commitment": {
+          "$ref": "#/$defs/Digest"
+        },
+        "category": {
+          "$ref": "#/$defs/Label"
+        },
+        "completed": {
+          "$ref": "#/$defs/Block"
+        },
+        "receipt": {
+          "$ref": "#/$defs/Digest"
+        },
+        "endorsement_addresses": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        }
+      }
+    },
+    "Ballot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "motion_id",
+        "roll_id",
+        "round",
+        "poll_id",
+        "proposal",
+        "chamber",
+        "choice",
+        "one_use",
+        "key",
+        "eligibility"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-ballot/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "motion_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "roll_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "poll_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "proposal": {
+          "$ref": "#/$defs/Digest"
+        },
+        "chamber": {
+          "enum": [
+            "members",
+            "constituents"
+          ]
+        },
+        "choice": {
+          "enum": [
+            "yes",
+            "no",
+            "abstain"
+          ]
+        },
+        "one_use": {
+          "$ref": "#/$defs/Digest"
+        },
+        "key": {
+          "$ref": "#/$defs/Digest"
+        },
+        "eligibility": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "SignedBallot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "ballot",
+        "signature"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-signed-ballot/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "ballot": {
+          "$ref": "#/$defs/Ballot"
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 128,
+          "maxLength": 128,
+          "pattern": "^[a-f0-9]{128}(?![\\s\\S])"
+        }
+      }
+    },
+    "Partition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "yes",
+        "no",
+        "abstain",
+        "absent"
+      ],
+      "properties": {
+        "yes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "no": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "abstain": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "absent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "Result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "poll_id",
+        "round",
+        "motion_id",
+        "proposal",
+        "roll_id",
+        "snapshot",
+        "closed_at",
+        "opens",
+        "closes",
+        "receipt_log",
+        "heads",
+        "weights",
+        "review_id",
+        "audit_id",
+        "method",
+        "outcome"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-result/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "poll_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "prior_result": {
+          "$ref": "#/$defs/Digest"
+        },
+        "motion_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "proposal": {
+          "$ref": "#/$defs/Digest"
+        },
+        "roll_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/Block"
+        },
+        "closed_at": {
+          "$ref": "#/$defs/Block"
+        },
+        "opens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "closes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "receipt_log": {
+          "$ref": "#/$defs/Digest"
+        },
+        "heads": {
+          "$ref": "#/$defs/Partition"
+        },
+        "weights": {
+          "$ref": "#/$defs/Partition"
+        },
+        "constituents": {
+          "$ref": "#/$defs/Partition"
+        },
+        "review_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "audit_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "method": {
+          "$ref": "#/$defs/Digest"
+        },
+        "outcome": {
+          "enum": [
+            "RATIFIED",
+            "REJECTED",
+            "NO_QUORUM",
+            "RECONFIRM",
+            "ELECTION_HELD"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "round": {
+                "const": 2
+              }
+            },
+            "required": [
+              "round"
+            ]
+          },
+          "then": {
+            "required": [
+              "prior_result"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "prior_result"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Promise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "service",
+        "request_id",
+        "event_id",
+        "event_sha256",
+        "accepted_at",
+        "observation",
+        "position",
+        "interval",
+        "deadline",
+        "retain_until",
+        "archive_consent"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-publication-promise/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "service": {
+          "$ref": "#/$defs/Appointment"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\x00\\r\\n]+(?![\\s\\S])"
+        },
+        "event_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "event_sha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "accepted_at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "observation": {
+          "$ref": "#/$defs/Block"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "interval": {
+          "$ref": "#/$defs/Digest"
+        },
+        "deadline": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "retain_until": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "archive_consent": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "Interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "service",
+        "sequence",
+        "interval",
+        "first",
+        "last",
+        "closes",
+        "promises",
+        "dispositions",
+        "archive_heads"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-publication-interval/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "service": {
+          "$ref": "#/$defs/Appointment"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "previous": {
+          "$ref": "#/$defs/Digest"
+        },
+        "interval": {
+          "$ref": "#/$defs/Digest"
+        },
+        "first": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "last": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "closes": {
+          "$ref": "#/$defs/Block"
+        },
+        "promises": {
+          "$ref": "#/$defs/Digest"
+        },
+        "dispositions": {
+          "$ref": "#/$defs/Digest"
+        },
+        "archive_heads": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sequence": {
+                "const": 1
+              }
+            },
+            "required": [
+              "sequence"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous"
+            ]
+          }
+        }
+      ]
+    },
+    "Disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "promise_id",
+        "position",
+        "state",
+        "evidence"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-disposition/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "promise_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "state": {
+          "enum": [
+            "included",
+            "withheld",
+            "unresolved"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/Digest"
+        },
+        "decision": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "withheld"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "decision"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "decision"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "scope",
+        "case_id",
+        "subject_event",
+        "operation",
+        "evidence",
+        "policy_digest",
+        "valid_until",
+        "observed_at"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-case-action/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "scope": {
+          "$ref": "#/$defs/Digest"
+        },
+        "case_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "subject_event": {
+          "$ref": "#/$defs/Digest"
+        },
+        "operation": {
+          "enum": [
+            "report",
+            "appeal",
+            "decide",
+            "reverse",
+            "expire"
+          ]
+        },
+        "previous": {
+          "$ref": "#/$defs/Digest"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Digest"
+        },
+        "policy_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "decision_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "receipt_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "valid_until": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "observed_at": {
+          "$ref": "#/$defs/Block"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "report"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "reverse"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "required": [
+              "decision_id",
+              "receipt_id"
+            ]
+          }
+        }
+      ]
+    },
+    "File": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "kind",
+        "bytes",
+        "sha256",
+        "source_scope"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 72,
+          "maxLength": 72,
+          "pattern": "^objects/[a-f0-9]{64}(?![\\s\\S])"
+        },
+        "kind": {
+          "$ref": "#/$defs/Label"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "source_scope": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "Range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "head",
+        "first",
+        "last",
+        "count",
+        "set_sha256",
+        "gaps",
+        "conflicts"
+      ],
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/Digest"
+        },
+        "head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "first": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "last": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "set_sha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "gaps": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 1024,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 1024,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "tail": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "Package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "source_head",
+        "source_charter",
+        "cutoff",
+        "assignments",
+        "streams",
+        "audience",
+        "files",
+        "part",
+        "total_parts"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-continuity-package/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "source_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "source_charter": {
+          "$ref": "#/$defs/Digest"
+        },
+        "cutoff": {
+          "$ref": "#/$defs/Block"
+        },
+        "assignments": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "streams": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Range"
+          }
+        },
+        "audience": {
+          "const": "public"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 512,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/File"
+          }
+        },
+        "previous_part": {
+          "$ref": "#/$defs/Digest"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "total_parts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "part": {
+                "const": 1
+              }
+            },
+            "required": [
+              "part"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous_part"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous_part"
+            ]
+          }
+        }
+      ]
+    },
+    "Fork": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "source",
+        "source_head",
+        "cutoff",
+        "package",
+        "successor_head",
+        "imported",
+        "excluded",
+        "part",
+        "total_parts"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-fork/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "source": {
+          "$ref": "#/$defs/Community"
+        },
+        "source_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "cutoff": {
+          "$ref": "#/$defs/Block"
+        },
+        "package": {
+          "$ref": "#/$defs/Digest"
+        },
+        "successor_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "imported": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 512,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 512,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "support_record": {
+          "$ref": "#/$defs/Digest"
+        },
+        "previous_part": {
+          "$ref": "#/$defs/Digest"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "total_parts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "part": {
+                "const": 1
+              }
+            },
+            "required": [
+              "part"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous_part"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous_part"
+            ]
+          }
+        }
+      ]
+    },
+    "RecoveryDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "sequence",
+        "current_head",
+        "assignments",
+        "public_checkpoint",
+        "checkpoint_position",
+        "independent_sources",
+        "appeal_routes",
+        "retention_policy",
+        "export_profile",
+        "observed_at"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-recovery-descriptor/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "previous": {
+          "$ref": "#/$defs/Digest"
+        },
+        "current_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "assignments": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "public_checkpoint": {
+          "$ref": "#/$defs/Digest"
+        },
+        "checkpoint_position": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "independent_sources": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "appeal_routes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "retention_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "export_profile": {
+          "const": "staya-continuity-package/1"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/Block"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sequence": {
+                "const": 1
+              }
+            },
+            "required": [
+              "sequence"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous"
+            ]
+          }
+        }
+      ]
+    },
+    "Support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "source",
+        "cutoff",
+        "roll_id",
+        "eligible",
+        "endorsements",
+        "endorsement_log",
+        "mandate"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-support/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "source": {
+          "$ref": "#/$defs/Community"
+        },
+        "cutoff": {
+          "$ref": "#/$defs/Block"
+        },
+        "roll_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "eligible": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "endorsements": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "endorsement_log": {
+          "$ref": "#/$defs/Digest"
+        },
+        "mandate": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "RecoveryReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "package",
+        "observed_at",
+        "restored",
+        "unavailable",
+        "conflicting",
+        "unanchored",
+        "unsupported",
+        "withheld",
+        "scope_reports",
+        "state"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-recovery-report/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "package": {
+          "$ref": "#/$defs/Digest"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/Block"
+        },
+        "restored": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "unavailable": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "conflicting": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "unanchored": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "unsupported": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "withheld": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "scope_reports": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
+        "state": {
+          "enum": [
+            "complete",
+            "partial",
+            "disputed"
+          ]
+        }
+      }
+    },
+    "Nonexecution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "prior_head",
+        "proposal",
+        "result_id",
+        "deadline",
+        "observed_at",
+        "evidence",
+        "reason"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-nonexecution/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "prior_head": {
+          "$ref": "#/$defs/Digest"
+        },
+        "proposal": {
+          "$ref": "#/$defs/Digest"
+        },
+        "result_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "deadline": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "observed_at": {
+          "$ref": "#/$defs/Block"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Digest"
+        },
+        "reason": {
+          "$ref": "#/$defs/Label"
+        }
+      }
+    },
+    "Mandate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "principal",
+        "representative",
+        "poll_id",
+        "expires_at",
+        "decision_id",
+        "scope"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-constituent-mandate/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "principal": {
+          "$ref": "#/$defs/Actor"
+        },
+        "representative": {
+          "$ref": "#/$defs/Actor"
+        },
+        "poll_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "expires_at": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "decision_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "scope": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "RollPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "motion_id",
+        "number",
+        "seats"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-electorate-page/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "motion_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "seats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "slot",
+              "credential",
+              "key",
+              "joined_height",
+              "credited_periods",
+              "weight",
+              "source"
+            ],
+            "properties": {
+              "slot": {
+                "$ref": "#/$defs/Digest"
+              },
+              "credential": {
+                "$ref": "#/$defs/Digest"
+              },
+              "key": {
+                "$ref": "#/$defs/Digest"
+              },
+              "joined_height": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "credited_periods": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 12,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "weight": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 200
+              },
+              "source": {
+                "$ref": "#/$defs/Digest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "EvidenceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "protocol",
+        "artifact_type",
+        "logical_id",
+        "content_addr",
+        "issuer",
+        "authority",
+        "observation"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-evidence-ref/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "protocol": {
+          "enum": [
+            "seallink_v2",
+            "staya-community/1",
+            "nostr"
+          ]
+        },
+        "artifact_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9._/-]+(?![\\s\\S])"
+        },
+        "logical_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "content_addr": {
+          "$ref": "#/$defs/Digest"
+        },
+        "issuer": {
+          "$ref": "#/$defs/Actor"
+        },
+        "authority": {
+          "$ref": "#/$defs/Digest"
+        },
+        "observation": {
+          "$ref": "#/$defs/Block"
+        }
+      }
+    },
+    "PolicyCommitment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "context",
+        "sequence",
+        "founding_term_end",
+        "first_election",
+        "authority_rules",
+        "independence_policy",
+        "appeal_policy",
+        "retention_policy",
+        "moderation_policy",
+        "exit_policy",
+        "join_policy",
+        "ratification_policy",
+        "scoring_policy",
+        "key_release_policy",
+        "privacy_policy",
+        "terms_digest"
+      ],
+      "properties": {
+        "type": {
+          "const": "staya-policy-index/1"
+        },
+        "context": {
+          "$ref": "#/$defs/Community"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "previous": {
+          "$ref": "#/$defs/Digest"
+        },
+        "founding_term_end": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "first_election": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "authority_rules": {
+          "$ref": "#/$defs/Digest"
+        },
+        "independence_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "appeal_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "retention_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "moderation_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "exit_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "join_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "ratification_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "scoring_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "key_release_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "privacy_policy": {
+          "$ref": "#/$defs/Digest"
+        },
+        "terms_digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sequence": {
+                "const": 1
+              }
+            },
+            "required": [
+              "sequence"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previous"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "previous"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

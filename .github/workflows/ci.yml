@@ -22,6 +22,7 @@ jobs:
       - name: Verify English source-only distribution
         run: |
           python tools/staya.py check
+          python tools/community_drill.py
           python tools/staya.py build --out build/a
           python tools/staya.py build --out build/b
           diff -rq build/a build/b

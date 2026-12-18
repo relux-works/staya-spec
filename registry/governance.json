@@ -1,0 +1,202 @@
+{
+  "profile": "staya-community/1",
+  "tracked": "sha256-jcs",
+  "records": {
+    "staya-charter/1": {
+      "definition": "Charter",
+      "authority": "founders-or-prior-rule",
+      "section": "charter"
+    },
+    "staya-authority/1": {
+      "definition": "Authority",
+      "authority": "prior-rule",
+      "section": "authority"
+    },
+    "staya-charter-head/1": {
+      "definition": "Head",
+      "authority": "community",
+      "section": "current"
+    },
+    "staya-approval/1": {
+      "definition": "Approval",
+      "authority": "eligible-approver",
+      "section": "approval"
+    },
+    "staya-ratification/1": {
+      "definition": "Ratification",
+      "authority": "prior-rule",
+      "section": "ratification"
+    },
+    "staya-candidate/1": {
+      "definition": "Candidate",
+      "authority": "authorized-proposer",
+      "section": "candidate"
+    },
+    "staya-transition/1": {
+      "definition": "Transition",
+      "authority": "old-and-new",
+      "section": "transition"
+    },
+    "staya-acceptance/1": {
+      "definition": "Acceptance",
+      "authority": "member",
+      "section": "acceptance"
+    },
+    "staya-roster-change/1": {
+      "definition": "RosterChange",
+      "authority": "membership-issuer",
+      "section": "change"
+    },
+    "staya-member-directory/1": {
+      "definition": "Directory",
+      "authority": "membership-issuer",
+      "section": "directory"
+    },
+    "staya-member-page/1": {
+      "definition": "DirectoryPage",
+      "authority": "committed-page",
+      "section": "members"
+    },
+    "staya-registry-backup/1": {
+      "definition": "Backup",
+      "authority": "registry-trustees",
+      "section": "backup"
+    },
+    "staya-registry-restore/1": {
+      "definition": "Restore",
+      "authority": "registry-trustees",
+      "section": "restore"
+    },
+    "staya-motion/1": {
+      "definition": "Motion",
+      "authority": "authorized-proposer",
+      "section": "motion"
+    },
+    "staya-electorate/1": {
+      "definition": "Roll",
+      "authority": "roll-auditors",
+      "section": "electorate"
+    },
+    "staya-eligibility/1": {
+      "definition": "Eligibility",
+      "authority": "registrars",
+      "section": "eligibility"
+    },
+    "staya-contribution/1": {
+      "definition": "Credit",
+      "authority": "independent-witnesses",
+      "section": "credit"
+    },
+    "staya-ballot/1": {
+      "definition": "Ballot",
+      "authority": "election-key",
+      "section": "ballot"
+    },
+    "staya-signed-ballot/1": {
+      "definition": "SignedBallot",
+      "authority": "election-key",
+      "section": "ballot"
+    },
+    "staya-result/1": {
+      "definition": "Result",
+      "authority": "election-authority",
+      "section": "result"
+    },
+    "staya-publication-promise/1": {
+      "definition": "Promise",
+      "authority": "appointed-operator",
+      "section": "promise"
+    },
+    "staya-publication-interval/1": {
+      "definition": "Interval",
+      "authority": "appointed-operator",
+      "section": "interval"
+    },
+    "staya-disposition/1": {
+      "definition": "Disposition",
+      "authority": "committed-page",
+      "section": "disposition"
+    },
+    "staya-case-action/1": {
+      "definition": "Case",
+      "authority": "authorized-case-actor",
+      "section": "case"
+    },
+    "staya-continuity-package/1": {
+      "definition": "Package",
+      "authority": "exporter",
+      "section": "export"
+    },
+    "staya-fork/1": {
+      "definition": "Fork",
+      "authority": "new-community",
+      "section": "fork"
+    },
+    "staya-recovery-descriptor/1": {
+      "definition": "RecoveryDescriptor",
+      "authority": "community",
+      "section": "recovery"
+    },
+    "staya-support/1": {
+      "definition": "Support",
+      "authority": "independent-auditors",
+      "section": "support"
+    },
+    "staya-recovery-report/1": {
+      "definition": "RecoveryReport",
+      "authority": "exporter",
+      "section": "report"
+    },
+    "staya-nonexecution/1": {
+      "definition": "Nonexecution",
+      "authority": "independent-auditors",
+      "section": "nonexecution"
+    },
+    "staya-constituent-mandate/1": {
+      "definition": "Mandate",
+      "authority": "constituent",
+      "section": "mandate"
+    },
+    "staya-electorate-page/1": {
+      "definition": "RollPage",
+      "authority": "committed-page",
+      "section": "electorate-page"
+    },
+    "staya-evidence-ref/1": {
+      "definition": "EvidenceReference",
+      "authority": "reference-only",
+      "section": "evidence"
+    },
+    "staya-policy-index/1": {
+      "definition": "PolicyCommitment",
+      "authority": "community",
+      "section": "policies"
+    }
+  },
+  "actions": [
+    "intake",
+    "admit",
+    "expel",
+    "temporary_hide",
+    "sustained_hide",
+    "appeal",
+    "operator",
+    "signer",
+    "charter",
+    "spending",
+    "recover",
+    "transfer"
+  ],
+  "planes": [
+    "name",
+    "control",
+    "manifest",
+    "grant",
+    "recovery",
+    "member_seal",
+    "appointments",
+    "appeal",
+    "registry_restore",
+    "archive"
+  ]
+}

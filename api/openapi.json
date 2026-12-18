@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Staya operator API",
-    "version": "0.1.0-draft.2",
-    "description": "Public stream discovery and traversal, with the initial routing catalog for other capabilities. Check negotiated version and proof source."
+    "version": "0.1.0-draft.3",
+    "description": "Public stream discovery and traversal with the routing catalog for other capabilities. Community deployments advertise class community and operation token staya-community/1. Use the negotiated governance schema and the evidence checks in chapters 12 through 16."
   },
   "servers": [
     {

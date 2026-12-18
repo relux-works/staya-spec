@@ -14,7 +14,7 @@ This chapter defines the opt-in `staya-public-stream/1` profile of the operator 
 
 ## Signed appointments
 
-The negotiation for this edition uses `version="0.1.0-draft.2"`. The directory lists up to 64 public assignments for the responding origin. The operator exposes a separate directory origin when it needs another partition. The reader can add a community using another independent origin at any time.
+The negotiation for this edition uses `version="0.1.0-draft.3"`. The directory lists up to 64 public assignments for the responding origin. The operator exposes a separate directory origin when it needs another partition. The reader can add a community using another independent origin at any time.
 
 The entry's `assignment` is the complete canonical body. Its `proof` names the community's signed statement by payload ID and full signed address. The two binding addresses identify the operator's service and relay records. A proof provider supplies the controller, manifest and inclusion evidence needed to check those references. The directory is replaceable. Each appointment can be independently recovered.
 

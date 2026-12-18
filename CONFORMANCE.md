@@ -12,6 +12,7 @@ Claim a version, class, deployment origin, network and implemented operations. T
 | relay | Signed authorship, restricted writes, public reads, partner imports, status and accountable service actions. |
 | archive | Exact public bytes, publisher assignment, authenticated catalog, root lookup and cold recovery. |
 | issuer | Subject and evidence binding, validity, review, reissue and withdrawal. |
+| community | The complete `staya-community/1` profile, including governance, voter protection, independent recourse, recoverable state, portable export and independent formation. |
 
 ## Evidence classes
 
@@ -28,3 +29,14 @@ Publish the source revision, pinned dependency versions, class and network, obse
 ## Public stream implementation target
 
 Clients and operators claiming `staya-public-stream/1` implement [chapter 11](spec/11-streams.md) alongside their class duties. A regular relay can deliver signed notes without providing the HTTP service. Declare supported routes, snapshot retention and the maximum permitted observation age. Run the [two-operator corpus](vectors/streams.json) and field exercises 1, 2 and 10. An isolated lab can use `fixture` observations. A live claim requires independent authority checks, native cursor isolation, explicit destination results and actual loss and recovery of an operator.
+
+## Community qualification
+
+For `staya-community/1` implement the transitive requirements of chapters 12–16 starting with the first participant. The deployment can combine independently supplied services. It must name the provider for each required function and demonstrate the whole chain. A wallet or relay can report a narrower tested component without asserting the full class.
+
+1. **Record evidence.** Validate each typed body, canonical ID and direction of every reference. Verify negative shape controls and wrong-context examples. A digest match is insufficient for authority.
+2. **Application evidence.** Replay the [governance corpus](vectors/governance.json) under the [runner contract](vectors/README.md). Record codes, facts and ordered effects. Verify the same decision with a second reader. The portable exercise supplies normalized observations for most custody, registry, identity, backup and audit inputs. It does not run the Namecoin consensus engine, attest biological uniqueness, demonstrate a production key ceremony or qualify an external election service.
+3. **Field evidence.** Complete the applicable [field exercises](vectors/FIELD.md). Record issuer, actor, epoch, threshold verification, exact horizons, source and successor state, gaps, visibility, effects, independent operator ownership and recovery proof. Exercise both a fresh and a previously synchronized reader. Test the source refusing to cooperate. A local pair of processes is useful protocol evidence under one administrative domain.
+4. **Deployment disclosure.** Name the charter model and revision, franchise, policy parameters, unsupported profiles, polls and key-release trust assumptions. State whether the count was publicly reproduced or independently attested. An actor roll cannot claim one vote per human. A threshold policy cannot certify independence of the people who hold the keys.
+
+The reference profile's clocks, voting thresholds and recovery ceremony are design proposals. A different scoring or tally algorithm requires a distinct negotiated procedure, fresh vectors and a migration. Keep an existing charter on its prior rule until that rule has authorized the change. A product adapter is usable only after explicit negotiation. No fallback from contract ratification to a different method is allowed.

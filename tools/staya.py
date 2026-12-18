@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 from markdown_it import MarkdownIt
 
 import examples
+import governance
 import streams
 
 
@@ -20,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 RULE = re.compile(r"^\*\*(STY-[A-Z]+-[0-9]{3})\*\* (.+)$", re.M)
 PUBLISH = ("spec", "schemas", "vectors", "registry", "api")
-EXTRA = ("spec-config.json", "CONFORMANCE.md", "CHANGELOG.md", "DEPENDENCIES.md", "GOVERNANCE.md", "LICENSE.md")
+EXTRA = ("spec-config.json", "CONFORMANCE.md", "CHANGELOG.md", "DEPENDENCIES.md", "GOVERNANCE.md",
+         "UNRESOLVED_QUESTIONS.md", "LICENSE.md")
 STYLE = """
 body{max-width:48rem;margin:3rem auto;padding:0 1.2rem;font:18px/1.62 Georgia,serif;color:#17353b}
 h1,h2,h3,nav,th{font-family:system-ui,sans-serif;line-height:1.18}
@@ -31,9 +33,22 @@ td,th{overflow-wrap:anywhere}
 table{width:100%;border-collapse:collapse;font:15px/1.45 system-ui,sans-serif}
 td,th{text-align:left;vertical-align:top;padding:.6em;border:1px solid #becfcb}tr{break-inside:avoid}
 th{background:#eaf3ed}nav{line-height:1.65}p strong:first-child{color:#00645b}
-@page{size:A4;margin:19mm;@bottom-right{content:counter(page);font:9pt sans-serif}}
-@media print{body{font-size:11pt;margin:0;line-height:1.4}h1{break-before:page}h2,h3{break-after:avoid}
-table{font-size:9pt}a{text-decoration:none}}
+header>strong{display:block;font:700 1.85rem/1.2 system-ui,sans-serif;letter-spacing:-.04em}
+header>p{color:#00645b;font:600 1rem system-ui,sans-serif}
+nav ol{list-style:none;padding:0}
+nav a{display:flex;align-items:baseline;gap:1em;padding:.33em 0;border-bottom:1px solid #e2ebe6;text-decoration:none}
+nav a span{color:#566f69;font-variant-numeric:tabular-nums}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+@page{size:A4;margin:18mm 19mm 17mm;
+  @top-left{content:"Staya   /   Protocol";font:600 8pt system-ui,sans-serif;color:#087366}
+  @bottom-right{content:counter(page) "   /   " counter(pages);font:9pt system-ui,sans-serif;color:#00645b}}
+@media print{body{font-size:10.6pt;margin:0;line-height:1.35}
+header>strong{margin:9mm 0 3mm}nav{font-size:11pt;line-height:1.5}
+nav a{display:block}nav a span{padding-right:1em}
+nav a::after{content:target-counter(attr(href),page);float:right;font-variant-numeric:tabular-nums}
+h1{break-before:page;margin:0 0 .65em;font-size:20pt}h2,h3{break-after:avoid;margin:1em 0 .46em}
+h2{font-size:14pt}h3{font-size:12pt}p{orphans:3;widows:3}section p:last-child{break-inside:avoid}table{font-size:9pt}
+td:first-child,th:first-child{min-width:24mm}a{text-decoration:none}footer{display:none}}
 """
 
 
@@ -81,6 +96,7 @@ def check():
         Draft202012Validator.check_schema(doc)
         validators[path.name.removesuffix(".schema.json")] = Draft202012Validator(doc)
     examples.run(ROOT, validators)
+    governance.run(ROOT, validators["governance"], rules)
     api = read("api/openapi.json")
     examples.expect(api["info"]["version"], cfg["version"], "API version")
     methods = [{"method": verb.upper(), "path": route}
@@ -114,7 +130,8 @@ def build(out, revision, pdf):
         shutil.copyfile(ROOT / name, out / name.lower())
     for directory in PUBLISH:
         shutil.copytree(ROOT / directory, out / directory)
-    nav = "".join(f'<li><a href="#{c["id"]}">{html.escape(c["title"])}</a></li>' for c in chapters)
+    nav = "".join(f'<li><a href="#{c["id"]}"><span>{i:02}</span>{html.escape(c["title"])}</a></li>'
+                  for i, c in enumerate(chapters))
     header = f'Staya Protocol · {tag}'
     rendered = [f'<header><strong>{header}</strong><p>English · {cfg["status"]}</p><nav><ol>{nav}</ol></nav></header>']
     parts = [f"# {header}\n\nEnglish · {cfg['status']}"]
